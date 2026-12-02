@@ -2,9 +2,9 @@
 #set par(justify: true)
 #set heading(numbering: "1.")
 
-= Centroid Decomposition
+== Centroid Decomposition
 
-== Main Idea: Brute Force over All Paths, Made Cheap
+=== Main Idea: Brute Force over All Paths, Made Cheap
 
 A tree with $n$ vertices has $O(n^2)$ paths. Centroid decomposition lets us *look at all of them* without enumerating each one, by splitting the work so that every path is handled exactly once, at one special vertex.
 
@@ -18,7 +18,7 @@ Handling paths through $c$ is easy because every such path is two *half paths* $
 
 This is a *creative brute force*: we do the brute force "for all pairs", but on a flat list instead of on the tree, and the splitting guarantees that the lists are small in total.
 
-== Finding the Centroid
+=== Finding the Centroid
 
 Compute subtree sizes in the current component. Start anywhere and walk towards any child whose subtree is larger than `tot / 2`. When no such child exists, the current vertex is a centroid. Vertices already used as centroids are marked `done` and act as walls, so every recursive call sees only its own component.
 
@@ -33,7 +33,7 @@ How the template works:
 - *Where to add work.* Put the problem-specific code between `done[cen] = 1` and the recursive loop. At that point `cen` is fixed and its component is still intact, except that `cen` itself is blocked for the children.
 - Start with `decompose(1, 0)`.
 
-== The Centroid Tree
+=== The Centroid Tree
 
 Linking each centroid to the centroid of the component it was cut from (`cenpar`) gives a new tree on the same $n$ vertices, the *centroid tree*.
 
@@ -45,7 +45,7 @@ Linking each centroid to the centroid of the component it was cut from (`cenpar`
 
 Because of the depth bound, any work done per vertex per ancestor costs $O(log n)$ per vertex, and any work done per component costs $O(n)$ per level, so $O(n log n)$ over all levels, before the cost of the combining step.
 
-== Combining Half Paths: The Inclusion-Exclusion Trick
+=== Combining Half Paths: The Inclusion-Exclusion Trick
 
 At centroid $c$ the list of half paths includes pairs that lie in the *same* child subtree. Their real path does not pass through $c$ (it turns before reaching it), so such pairs must not be counted. Two clean ways to deal with them:
 
@@ -54,7 +54,7 @@ At centroid $c$ the list of half paths includes pairs that lie in the *same* chi
 
 The subtraction method is shorter to write when the combine step is a function that takes a list and returns the number of good pairs.
 
-== Offline Path Queries
+=== Offline Path Queries
 
 Centroid decomposition also answers *queries* if they are collected first and answered while processing each centroid. Two common shapes:
 
@@ -67,7 +67,7 @@ Centroid decomposition also answers *queries* if they are collected first and an
 - Data structures are filled and then *undone by reversing the inserts*, so the cost is proportional to the component size, not to $n$.
 - Time ordering (when the problem has updates) can be handled in the same sweep.
 
-== Trick: Sliding Window over the Sorted List
+=== Trick: Sliding Window over the Sorted List
 
 The combine step is where the time goes, and it is often simplified by sorting the list by one coordinate and keeping a *window* of the records that are still allowed to pair with the current one.
 
@@ -89,7 +89,7 @@ The same window shape applies when the first coordinate is a length and the seco
 
 *Cost.* Sorting dominates: $O(s log s)$ per list. Over all levels, the total is $O(n log^2 n)$. If the keys are small integers, bucket sort removes one logarithm.
 
-== Checklist
+=== Checklist
 
 + Decide what a half path stores and how two halves merge into one path.
 + Make sure the centroid itself is a record (the empty half path), so paths that end at $c$ are counted.

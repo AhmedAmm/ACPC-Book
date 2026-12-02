@@ -2,9 +2,9 @@
 #set par(justify: true)
 #set heading(numbering: "1.")
 
-= Cartesian Tree
+== Cartesian Tree
 
-== Concept
+=== Concept
 
 A *Cartesian tree* of an array $a_1, dots, a_n$ is a binary tree with one node per index that satisfies two rules at once:
 
@@ -15,14 +15,14 @@ The root is the position of the minimum (or maximum) of the whole array. Its lef
 
 *Ties.* With equal values the tree is not unique. A fixed rule is needed, for example "the leftmost maximum is the root".
 
-== Why it is useful
+=== Why it is useful
 
 - *Range queries.* The minimum (or maximum) of $a[l..r]$ is the value at $op("LCA")(l, r)$ in the tree.
 - *Divide and conquer for free.* Each node is the extreme of its segment $[l_v, r_v]$, so "for every subarray, look at its maximum" becomes "for every node $v$, look at the subarrays that contain $v$ and lie inside $[l_v, r_v]$". There are $(v - l_v + 1) dot (r_v - v + 1)$ of them.
 - *Small-to-large.* When combining information from the two sides of $v$, iterate over the smaller side. The total is $O(n log n)$ because the tree has $O(n)$ nodes and each element moves to a larger segment only when the segment size at least doubles.
 - *Tree DP over the array.* Problems about segments and extremes become ordinary DP on a binary tree.
 
-== How the code works
+=== How the code works
 
 The code builds the *max* Cartesian tree (`spt<ll, mx>`). For the min-version use `mn`.
 
@@ -40,7 +40,7 @@ The code builds the *max* Cartesian tree (`spt<ll, mx>`). For the min-version us
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-== Counting the Arrays that Have a Given Tree
+=== Counting the Arrays that Have a Given Tree
 
 *Question.* Fix the shape of a Cartesian tree $T$ with $n$ nodes. In how many ways can the values $1, dots, n$ (all distinct) be placed on the nodes so that the min-heap property holds? Equivalently, how many permutations of $1..n$ have exactly this Cartesian tree?
 

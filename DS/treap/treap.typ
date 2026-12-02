@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Implicit Treap
+== Implicit Treap
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* a treap (a binary tree that is a BST by position and a heap by a random priority) where the *key is the position*, and it is not stored. The in-order walk of the tree is the array. Every node keeps the size of its subtree, so the position of a node is computed on the way down: $"size"("left") + 1$, plus what was skipped above.
 
@@ -21,7 +21,7 @@
 - The random priorities keep the tree balanced: the depth is $O(log n)$ in expectation, whatever the order of the operations.
 - *Lazy flags:* `prop` pushes the pending add and reverse to the children before the node is used. `recalc` recomputes `sz` and `sum` from the children after the node was changed. A reverse is just a swap of the two children plus the flag.
 
-== 2. Split and merge
+=== 2. Split and merge
 
 Every operation is built from two functions, both $O(log n)$ in expectation. Positions are 1-indexed.
 
@@ -52,7 +52,7 @@ Both call `prop` before touching the children and `recalc` after.
   [`count_less(t, x)`], [number of elements smaller than $x$, using the minimum and maximum of a subtree to stop early],
 )
 
-== 3. Problems it solves
+=== 3. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -71,7 +71,7 @@ Both call `prop` before touching the children and `recalc` after.
 
 *Compared with a segment tree:* the treap can insert, delete, cut, paste and reverse (the structure changes), but it is slower (random access, pointers) and has a larger constant. If the array has a fixed shape, use a segment tree.
 
-== 4. Code
+=== 4. Code
 
 - Positions are 1-indexed, ranges are $[l, r]$.
 - Every function that changes the tree *returns the new root*: write `t = add_range(t, l, r, val)`. `get_range` and `get_val` print inside the function and also return the treap, so use them the same way (`t = get_range(t, l, r)`).

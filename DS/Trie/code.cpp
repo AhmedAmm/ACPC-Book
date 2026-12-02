@@ -13,7 +13,7 @@ void ins(int x, Trie tr){
         curr = curr->nxt[cx];
     }
 }
-/*void dlt(int x,Trie tr){
+void dlt(int x,Trie tr){
     Trie curr = tr;
     tr->vals.erase(tr->vals.find(x));
     for (int i = 30; i >= 0; i--){
@@ -22,7 +22,7 @@ void ins(int x, Trie tr){
         curr->sub[cx]--;
         curr = curr->nxt[cx];
     }
-}*/
+}
 
 int get_max(int x,Trie tr){
     int ret = 0;

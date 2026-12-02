@@ -1,7 +1,7 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Trie
+== Trie
 
 A Trie (also called a prefix tree) is a tree-based data structure used to store and efficiently retrieve strings. Each node represents a character, and each path from the root represents a prefix of one or more stored strings. It supports efficient insertion, searching, and prefix queries in \(O(L)\), where \(L\) is the length of the string.
 

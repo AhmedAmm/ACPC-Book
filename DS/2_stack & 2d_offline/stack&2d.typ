@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Two-Stack Queue and Offline 2D BIT
+== Two-Stack Queue and Offline 2D BIT
 
-== 1. Two-stack queue
+=== 1. Two-stack queue
 
 *Idea:* a queue built from two stacks that can also answer "what is the aggregate of all the elements in the queue" in $O(1)$, for any associative operation (min, max, gcd, sum, xor, and, or, matrix product).
 
@@ -31,7 +31,7 @@
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-== 2. Offline 2D BIT
+=== 2. Offline 2D BIT
 
 *Idea:* a Fenwick tree over the rows, where every node holds a Fenwick tree over the *columns*. A normal 2D BIT needs a table of size $n times m$. Here every row node keeps only the columns that will really be updated in it, so the memory is $O(P log n)$ for $P$ points. For that, all the points that will ever be updated must be known in advance (offline).
 

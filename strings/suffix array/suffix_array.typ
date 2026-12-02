@@ -2,9 +2,9 @@
 #set par(justify: true)
 #let md = "mod"
 
-= Suffix Array
+== Suffix Array
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* sort all suffixes of the string. A substring is a prefix of some suffix, so all the substrings that start with the same letters sit next to each other in the sorted list.
 
@@ -30,7 +30,7 @@ Example for `banana$`:
 
 (The row of $c_i$ is indexed by the start position: the suffix `banana$` starts at 0 and has rank 4.)
 
-== 2. How to put the string
+=== 2. How to put the string
 
 - Read the string and append a *sentinel*: a unique character smaller than every letter, for example `s += '$'`.
 - The code sorts the cyclic shifts of the string. The unique smallest last character makes the cyclic order equal to the suffix order.
@@ -40,7 +40,7 @@ Example for `banana$`:
 
 
 
-== 3. LCP of any two suffixes
+=== 3. LCP of any two suffixes
 
 For two start positions $i != j$ with ranks $a = c_i < b = c_j$:
 
@@ -53,7 +53,7 @@ $ "LCP"(i, j) = min("lcp"_(a+1), dots, "lcp"_b) $
 - Comparing two substrings of lengths $l_1, l_2$: take the LCP, then compare the next letters (or the lengths if the LCP covers a whole substring).
 
 
-== 4. Problems it solves
+=== 4. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -71,7 +71,7 @@ $ "LCP"(i, j) = min("lcp"_(a+1), dots, "lcp"_b) $
   [Count pairs of suffixes with $"LCP" >= k$], [cut the ranks wherever $"lcp" < k$; a block of size $g$ gives $g(g-1)/2$],
 )
 
-== 5. Complexity
+=== 5. Complexity
 
 - Build: $O(n log n)$ with the counting sort (the code), $O(n log^2 n)$ with `std::sort`, $O(n)$ with SA-IS.
 - Kasai: $O(n)$.
@@ -79,7 +79,7 @@ $ "LCP"(i, j) = min("lcp"_(a+1), dots, "lcp"_b) $
 - Pattern search: $O(|t| log n)$.
 
 
-== 6. About the code
+=== 6. About the code
 
 - `count_sort` sorts $p$ by the class $c$ in $O(n)$ and is stable.
 - `buildSuffixArray` fills $p$ (suffix order) and $c$ (rank of each suffix) by prefix doubling.

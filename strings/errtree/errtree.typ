@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Palindromic Tree (Eertree) and Rollback
+== Palindromic Tree (Eertree) and Rollback
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* a tree where every node is a distinct palindromic substring of the string. A string of length $n$ has at most $n$ distinct palindromes, so the tree has at most $n + 2$ nodes. There are two roots: node 0 with length $-1$ (the imaginary root) and node 1 with length $0$ (the empty string). The real palindromes are the nodes from 2 on.
 
@@ -47,7 +47,7 @@ $ "oc"("link"(v)) "+=" "oc"(v) $
 
 One pass is enough, because the link of a node is always created before the node, so it has a smaller index.
 
-== 2. Problems it solves
+=== 2. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -85,7 +85,7 @@ $ "dp"(i) = min_v ("sa"(v) + 1) $
 
 *Palindromic tree or Manacher:* Manacher gives the maximal palindrome at every center in $O(n)$ and is the shortest code for "longest palindrome" and "count palindromic substrings". The palindromic tree is needed when you need *distinct* palindromes, the palindromes of each prefix, counts per palindrome, the series links, or the online version.
 
-== 3. Complexity
+=== 3. Complexity
 
 - Build: $O(n)$ amortized (the depth of $"last"$ in the link tree grows by at most 1 per letter), $O(n Sigma)$ memory for the transitions.
 - `calc_occurrences`: $O(n)$.
@@ -93,7 +93,7 @@ $ "dp"(i) = min_v ("sa"(v) + 1) $
 - The factorization dp with series links: $O(n log n)$.
 - Rollback version (section 5): $O(Sigma)$ worst case per `push` and per `pop`, with no amortization.
 
-== 4. The half link trick
+=== 4. The half link trick
 
 For a node $v = c, p, c$ with even length, $v = X overline(X)$ and the half $X$ starts with a palindrome $t$: the longest palindromic suffix of $v$ with length at most $"len"(v) / 2$. Define this node as $"trans"(v)$. Then a dp over the palindromes can use it (build $t$, extend it to $X$, double):
 
@@ -105,12 +105,12 @@ $ "dp"(v) = min("dp"(p) + 2, "dp"("trans"(v)) + "len"(v) / 2 - "len"("trans"(v))
 
 #raw(read("code_dp.cpp"), lang: "cpp", block: true)
 
-== 5. Rollback
+=== 5. Rollback
 
 Version of the tree with `pop` (remove the last letter), useful for a DFS over a trie. Every `push` and `pop` costs $O(Sigma)$ in the worst case. `occurrences()` returns the occurrence counts without changing the tree.
 
 #raw(read("code1.cpp"), lang: "cpp", block: true)
 
-== 6. Code
+=== 6. Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)

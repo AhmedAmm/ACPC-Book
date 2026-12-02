@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Mo's Algorithm
+== Mo's Algorithm
 
-== 1. Normal Mo (Gilbert sorting)
+=== 1. Normal Mo (Gilbert sorting)
 
 *Idea:* offline range queries $[l, r]$ on a static array. Reorder the queries so that two pointers $l$ and $r$ can walk from one query to the next with few moves, and keep a structure with `add(pos)` and `del(pos)` that cost $O(1)$.
 
@@ -40,7 +40,7 @@ The code below counts the values that appear an odd number of times in the range
 
 #raw(read("mo.cpp"), lang: "cpp", block: true)
 
-== 2. Mo with rollback
+=== 2. Mo with rollback
 
 *Idea:* use it when an element can be *added* but not *removed* easily (maximum, a union-find, a linear basis). Never delete: only add, and undo the last additions with a stack.
 
@@ -64,7 +64,7 @@ $ "cost" = O(n sqrt(q)) "additions and undos" $
   [Longest run, or the first position with a property, inside a range], [store the old state before every addition and restore it],
 )
 
-== 3. Mo with sweepline (second offline)
+=== 3. Mo with sweepline (second offline)
 
 *Idea:* use it when `add` and `del` are not $O(1)$ (they need a data structure), but the *contribution of one element to a prefix* can be read in $O(1)$ after an offline sweep. Do not move the pointers for real: record every move as an *interval query on a prefix*, then answer all of them in one sweep over the array.
 
@@ -106,7 +106,7 @@ $ "answer" = sum "of the interval parts so far" + "before"_r + "me"_(l - 1) $
 
 #raw(read("mo+swipline.cpp"), lang: "cpp", block: true)
 
-== 4. Mo on trees
+=== 4. Mo on trees
 
 *Idea:* turn the tree into an array with an Euler tour, then use a normal Mo on that array.
 

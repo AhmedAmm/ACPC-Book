@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Lazy Segment Tree
+== Lazy Segment Tree
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* a segment tree that supports a *range update* and a range query, both in $O(log n)$. Each node keeps its summary and a pending tag (the lazy value): "this update is already applied to my summary, but my children do not know about it yet".
 
@@ -15,7 +15,7 @@
   [$"lazy"(v)$], [the pending tag of $v$ (the identity tag means nothing is pending)],
 )
 
-== 2. How it works
+=== 2. How it works
 
 - *apply*$(v, x)$: put the tag $x$ on the node in $O(1)$, without looking at the children. For range add with sum:
 
@@ -41,11 +41,11 @@ $ "sum"(v) arrow.l "sum"(v) + x dot "len"(v), quad "lazy"(v) arrow.l "lazy"(v) +
 
 When the updates do not commute (assign, affine), the tags must reach the children in the order of the updates, which is why *push* is done before a new tag is put on a node that already has one.
 
-== 3. Complexity
+=== 3. Complexity
 
 - Update and query: $O(log n)$.
 - Build: $O(n)$. Memory: $O(n)$, about $4n$ nodes for the summaries and $4n$ for the tags.
 
-== 4. Code
+=== 4. Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)

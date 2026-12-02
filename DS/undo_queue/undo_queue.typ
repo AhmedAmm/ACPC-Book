@@ -2,7 +2,7 @@
 #set par(justify: true)
 #set heading(numbering: "1.")
 
-= Queue-like undo
+== Queue-like undo
 
 *Problem.* We have a structure that supports `push` (apply an update) and `undo` (cancel the _newest_ update), i.e. LIFO. We want to cancel the _oldest_ update instead (FIFO), so the structure behaves like a queue.
 
@@ -13,7 +13,7 @@
 
 *Requirement.* The updates must be *commutative*: applying them in a different order gives the same structure.
 
-== Complexity
+=== Complexity
 
 Let $T$ be the cost of one `push` or `undo` of the underlying structure, and $m$ the number of updates.
 
@@ -22,6 +22,6 @@ Let $T$ be the cost of one `push` or `undo` of the underlying structure, and $m$
 
 *Use.* Sliding window over the updates (two pointers): `push` on the right, `pop` on the left, then query the structure.
 
-== Code
+=== Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)

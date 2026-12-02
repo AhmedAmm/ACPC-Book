@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Merge Sort
+== Merge Sort
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* split the array in two halves, sort each half, then merge the two sorted halves in $O(n)$.
 
@@ -12,7 +12,7 @@ $ T(n) = 2 T(n / 2) + O(n) = O(n log n) $
 - It is *stable* (equal elements keep their order) and needs $O(n)$ extra memory.
 - The useful part for contests is the merge step: when the two halves are sorted, for every element of one half you know how many elements of the other half are smaller or bigger. So any count of pairs *across the two halves* is done in $O(n)$ per level, $O(n log n)$ in total.
 
-== 2. Problems it solves
+=== 2. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -26,12 +26,12 @@ $ T(n) = 2 T(n / 2) + O(n) = O(n log n) $
 )
 
 
-== 3. Complexity
+=== 3. Complexity
 
 - Time: $O(n log n)$, space: $O(n)$.
 - Counting across the halves adds only $O(n)$ per level, so the total stays $O(n log n)$.
 - Merge sort tree: build $O(n log n)$, memory $O(n log n)$.
 
-== 4. Code
+=== 4. Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)

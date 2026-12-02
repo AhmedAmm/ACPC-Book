@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Fenwick Tree (BIT)
+== Fenwick Tree (BIT)
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* an array that supports a point update and a prefix sum, both in $O(log n)$, with a tiny code and $O(n)$ memory. It is 1-indexed.
 
@@ -14,9 +14,9 @@ $ "lowbit"(i) = i " & " (-i) $
 - *Prefix sum* $"pre"(i)$: add `bit[i]`, then $i arrow.l i - "lowbit"(i)$, until $i = 0$.
 - *Range sum:* $"pre"(r) - "pre"(l - 1)$.
 
-== 2. Tricks
+=== 2. Tricks
 
-=== Multiset and set
+==== Multiset and set
 
 Use the *value* as the index (compress it first if it is large) and store how many times it occurs: `bit[v]` counts the copies of $v$.
 
@@ -28,7 +28,7 @@ Use the *value* as the index (compress it first if it is large) and store how ma
 - *Set:* the same, but insert a value only if it is not there yet, so every count is 0 or 1.
 - Also gives the median, and the number of inversions (insert the elements from left to right and count how many earlier ones are bigger).
 
-=== Offline queries for distinct values
+==== Offline queries for distinct values
 
 *Problem:* many queries "how many different values in $a[l..r]$".
 
@@ -52,10 +52,10 @@ Example, $a = [1, 2, 1, 3, 2]$:
 
 Cost: $O((n + q) log n)$.
 
-== 3. Code
+=== 3. Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-== 2d bit
+=== 2d bit
 
 #raw(read("code1.cpp"), lang: "cpp", block: true)

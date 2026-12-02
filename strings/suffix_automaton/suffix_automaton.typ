@@ -2,9 +2,9 @@
 #set par(justify: true)
 #let md = "mod"
 
-= Suffix Automaton
+== Suffix Automaton
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* the smallest automaton that accepts all the suffixes of the string. Every substring is a path that starts at the root, and two substrings share a state exactly when they end at the same set of positions in the text.
 
@@ -38,7 +38,7 @@ Transitions: $0 arrow.r^a 1$, $0 arrow.r^b 2$, $1 arrow.r^b 2$, $2 arrow.r^a 3$,
 - At most $2n - 1$ states and $3n - 4$ transitions.
 - Distinct substrings: $sum_(v >= 1) ("len"(v) - "len"("link"(v))) = 1 + 2 + 2 + 2 = 7$ here.
 
-== 2. How to put the string
+=== 2. How to put the string
 
 - Create it with the length of the string, then build:
 
@@ -50,7 +50,7 @@ Transitions: $0 arrow.r^a 1$, $0 arrow.r^b 2$, $1 arrow.r^b 2$, $2 arrow.r^a 3$,
 - `search(t)` returns $-1$ if $t$ does not occur, otherwise `firstpos`, which is the *end* of the first occurrence. The start index is `firstpos` $- |t|$.
 - *Many strings:* put them in one `vector<int>` and put a different separator (a value $>= 1000$) before each string, so the first element is a separator. In this version `extend` takes an `int` and `nxt` is `map<int, int>` (a `char` has only 256 values and separators could collide with letters). The automaton needs the total length plus the number of separators, and the members `pref` (one vector of states per string) and `ans` (one value per string).
 
-== 3. Link tree and occurrences
+=== 3. Link tree and occurrences
 
 *Extend rule* (adding the letter $c$, `cur` is the new state with $"len"(" cur") = "len"(" last") + 1$):
 - Walk $p$ from `last` along the links and add the transition $"nxt"(p, c) = " cur"$ until a state already has a transition by $c$ (or $p = -1$, then $"link"(" cur") = 0$).
@@ -73,7 +73,7 @@ $ "ways"(v) = sum_c ("cnt"(x) + "ways"(x)) $
 
 *Distinct version:* replace $"cnt"(x)$ by 1 in the two formulas above.
 
-== 4. Problems it solves
+=== 4. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -92,7 +92,7 @@ $ "ways"(v) = sum_c ("cnt"(x) + "ways"(x)) $
 
 *Note on the last problem:* the sum over the prefix states counts the substrings by position, as pairs $(l, r)$, so a substring that occurs twice in the same string is counted twice. The case $k = 1$ is special because the states that contain a separator have $"cnt" = 1$ and would be counted.
 
-== 5. Complexity
+=== 5. Complexity
 
 - Build: $O(n log Sigma)$ with the `map`, $O(n)$ with arrays of size $Sigma$ (then $O(n Sigma)$ memory).
 - `cnt`, `calc`: $O("states" + "transitions") = O(n)$.
@@ -100,7 +100,7 @@ $ "ways"(v) = sum_c ("cnt"(x) + "ways"(x)) $
 - `search`: $O(|t| log Sigma)$.
 - Many strings: $O("total length")$ for the marking, plus $O(n log n)$ for sorting the states by `len`.
 
-== 6. About the code
+=== 6. About the code
 
 - `node` holds `len`, `link`, `firstpos` and the transitions `nxt`.
 - The constructor takes $n$ and allocates $2n$ states for the nodes and for the arrays `terminal`, `dp`, `ways`, `g`.

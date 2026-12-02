@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Segment Tree Beats
+== Segment Tree Beats
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* a segment tree that supports range $"chmin"$ ($a_i arrow.l min(a_i, x)$) and range $"chmax"$ ($a_i arrow.l max(a_i, x)$) together with range add and the queries sum, max, min. A normal lazy tree cannot do it, because the new sum after a $"chmin"$ depends on which elements are bigger than $x$.
 
@@ -28,7 +28,7 @@ $"chmax"(x)$ is the same with $"mn"$, $"sm"$, $"cmn"$ ($x <= "mn"$ stop; $"mn" <
 
 *Safe tags:* a tag is only applied when it changes nothing except the max group and the min group, and add shifts everything equally. So the second values and the sum can be updated without looking at the children, and a tag can be pushed down by the same rule.
 
-== 2. Trick: gcd
+=== 2. Trick: gcd
 
 *Problem:* the same operations, and the query "gcd of $a_l, dots, a_r$". The gcd of a node cannot be stored directly, because $"chmin"$ and add change the values.
 
@@ -49,7 +49,7 @@ $ "gd" = gcd_(i " middle") |a_i - "se"| quad (0 " if there are no middle element
 
 The query is the gcd of the node gcds. The cost grows by a factor $log V$ for the gcd, where $V$ is the size of the values.
 
-== 3. Code
+=== 3. Code
 
 `code.cpp` is the tree with chmin, chmax, add and the queries sum, max, min. The struct keeps the lazy tag as the function of section 1, so a new operation is a new tag (one line in `chmin`, `chmax` or `add`).
 

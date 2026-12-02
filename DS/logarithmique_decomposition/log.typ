@@ -2,7 +2,7 @@
 #set par(justify: true)
 #set heading(numbering: "1.")
 
-= Log Decomposition
+== Log Decomposition
 
 *Idea.* Turn a static structure (built once, cannot insert) into a dynamic one that supports insertions. Keep $lg = floor(log_2 n) + 1$ levels: level $i$ is either empty or holds exactly $2^i$ elements, stored in its own static structure.
 

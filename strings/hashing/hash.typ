@@ -2,9 +2,9 @@
 #set par(justify: true)
 #let md = "mod"
 
-= Hashing
+== Hashing
 
-== 1. Prefix hash (strings)
+=== 1. Prefix hash (strings)
 
 *Idea:* turn a string into a number, so two substrings can be compared in $O(1)$.
 
@@ -56,7 +56,7 @@ The code stores prefix and suffix hashes of a *1-indexed* string, and `run_hash`
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-== 2. 2D hash (grids)
+=== 2. 2D hash (grids)
 
 *Idea:* hash a rectangle of a grid in $O(1)$, using one base per axis.
 
@@ -101,7 +101,7 @@ The code is in `hash2d.cpp`.
 
 #raw(read("hash2d.cpp"), lang: "cpp", block: true)
 
-== 3. Path hash on a tree (with LCA)
+=== 3. Path hash on a tree (with LCA)
 
 *Idea:* a path $u arrow.r v$ is a string. Split it at $l = "LCA"(u, v)$ into an up part and a down part, hash each part, then join them.
 
@@ -146,13 +146,13 @@ $ H(u arrow.r v) = U dot B^b + D $
 
 _Note: `code.cpp` is the string hash only. It does not implement these path arrays._
 
-== 4. Rooted tree isomorphism
+=== 4. Rooted tree isomorphism
 
 *Goal:* two rooted trees are the same if you can reorder the children at every node to turn one into the other. So the hash must not depend on child order.
 
 *Key fact:* the shape of a node is the *multiset* of its children's shapes.
 
-=== (a) Randomized hash
+==== (a) Randomized hash
 
 #table(
   columns: (auto, 1fr),
@@ -169,7 +169,7 @@ $ h(v) = product_(c " child of " v) (X + h(c)) quad (md M), quad h("leaf") = 1 $
 - A fixed $X$ can be attacked; a random $X$ cannot, because the input was fixed first.
 - Time: $O(n)$.
 
-=== (b) Exact canonical IDs
+==== (b) Exact canonical IDs
 
 $ q_v = f("sorted"(q_(c_1), q_(c_2), dots)) $
 
@@ -179,7 +179,7 @@ $ q_v = f("sorted"(q_(c_1), q_(c_2), dots)) $
 - Use *one shared map* for both trees.
 - Time: $O(n log n)$.
 
-=== Which one to use
+==== Which one to use
 
 #table(
   columns: (1fr, 1fr, 1fr),
@@ -201,7 +201,7 @@ The code compares two trees rooted at vertex 1 using both methods.
 
 #raw(read("isomorphique.cpp"), lang: "cpp", block: true)
 
-== 5. XOR hashing (Zobrist)
+=== 5. XOR hashing (Zobrist)
 
 *Idea:* give every distinct value a random 64-bit number and XOR them. A pair cancels, so the hash records the *parity* of each value's count.
 
@@ -255,7 +255,7 @@ for (int i = 1; i <= n; i++) ans += cnt[P[i]]++;
 - *Cut edges in a graph:* take a spanning tree, give every non-tree edge a random $r$, and give each tree edge the XOR of the non-tree edges whose cycle covers it (a subtree XOR). A tree edge is a bridge iff its value is 0. Two edges form a 2-edge cut iff their values are equal.
 - *Set equality with updates:* keep one XOR per set. An insert and a delete are both a single XOR.
 
-== 6. Multiset hashing
+=== 6. Multiset hashing
 
 *Idea:* compare multisets where the *exact count* matters, not only the parity.
 
@@ -358,7 +358,7 @@ auto get = [&](int l, int rr) { return mulmod(pre[rr], ipre[l - 1]); };
   [Use for], [even occurrences, set equality], [permutation, anagram, exact counts],
 )
 
-== 7. Which hash to choose
+=== 7. Which hash to choose
 
 - Compare substrings, LCP, palindromes: polynomial hash, section 1.
 - Compare grids: 2D hash, section 2.

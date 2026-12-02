@@ -2,9 +2,9 @@
 #set par(justify: true)
 #let md = "mod"
 
-= Aho-Corasick
+== Aho-Corasick
 
-== 1. What it does
+=== 1. What it does
 
 *Idea:* KMP for many patterns at once. Find all occurrences of all patterns $P_1, dots, P_k$ in a text $T$ in $O(|T| + L)$, plus the size of the output if every occurrence is listed.
 
@@ -21,7 +21,7 @@
 
 *State meaning:* after reading a prefix of the text, the current node is the *longest suffix of the text read so far that is a prefix of some pattern*.
 
-== 2. Construction (3 steps)
+=== 2. Construction (3 steps)
 
 + *Trie.* One node per distinct prefix of the patterns. Cost $O(L)$.
 + *Failure links (BFS, shallow nodes first).* $"fail"(v)$ is the longest proper suffix of the string of $v$ that is also a node. For a child $u = "go"(v, c)$:
@@ -36,7 +36,7 @@ $ "go"(v, c) = "go"("fail"(v), c) quad "if the edge " (v, c) " does not exist" $
 
 After this every node has all $Sigma$ transitions, so reading a letter is $O(1)$ with no fallback loop.
 
-== 3. The failure link trick
+=== 3. The failure link trick
 
 All the patterns that end at the current text position are the nodes on the chain
 
@@ -55,7 +55,7 @@ $ "val"(v) = w(v) + "val"("fail"(v)) $
 
 computed once in BFS order. The score of a text is the sum of $"val"("state")$ over its positions.
 
-== 4. Failure tree and Euler tour
+=== 4. Failure tree and Euler tour
 
 Make $"fail"(v)$ the parent of $v$ (root = node 0). This is the *failure tree*.
 
@@ -76,7 +76,7 @@ $ "occ"(p) = "number of text positions whose state lies in subtree"("end"(p)) $
 - Query pattern $t$: the sum over $["tin"("end"(t)), "tout"("end"(t))]$ is the number of occurrences of $t$ right now.
 - Cost: $O(log L)$ per update and per query.
 
-== 5. Problems it solves
+=== 5. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -92,14 +92,14 @@ $ "occ"(p) = "number of text positions whose state lies in subtree"("end"(p)) $
   [Occurrences of $t$ in strings built by appending a letter to an earlier string], [put all the $t$ in the automaton, DFS over the tree of strings, $+1$ on enter and $-1$ on leave on the Euler tour, query the subtree of $"end"(t)$],
 )
 
-== 6. Complexity
+=== 6. Complexity
 
 - Build: $O(L dot Sigma)$ time and memory (26 transitions per node).
 - Search with the automaton: $O(|T|)$, plus the chain walk if you list occurrences.
 - Count all patterns on the failure tree: $O(|T| + L)$.
 - Dynamic version: $O(log L)$ per update and per query.
 
-== 7. About the code
+=== 7. About the code
 
 - `insert` builds the trie and stores in `out` the ids of the patterns that end at a node.
 - `build` does Step A (depth-1 nodes, missing root edges go to the root) and Step B (BFS: compute $"fail"$ and complete the automaton).

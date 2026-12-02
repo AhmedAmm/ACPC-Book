@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Manacher
+== Manacher
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* for every center of the string, find the largest palindrome around it in $O(n)$ total. A palindrome that sits inside a bigger palindrome is the mirror image of one on the other side of the center, so its radius is already known and only the part that sticks out of the big one needs new comparisons.
 
@@ -33,7 +33,7 @@ Example for `abaab`:
 - Palindromic substrings (by position): $sum "d1"(i) + sum "d2"(i) = 6 + 2 = 8$.
 - Longest palindrome: `baab`, from $"d2"(3) = 2$, length 4, start $= i - "d2"(i) = 1$.
 
-== 2. How to put the string
+=== 2. How to put the string
 
 - Call the function on the string, it fills two arrays:
 
@@ -43,7 +43,7 @@ Example for `abaab`:
 - Indices are 0-indexed. For an even palindrome the center is *between* $i-1$ and $i$.
 - To get one array instead of two, put a separator between the letters (`#a#b#a#`); then one run gives both kinds, but the string is twice as long.
 
-== 3. The algorithm
+=== 3. The algorithm
 
 Keep $[l, r]$ with $l = 0, r = -1$ at the start. For each $i$ from $0$ to $n - 1$:
 
@@ -59,7 +59,7 @@ Keep $[l, r]$ with $l = 0, r = -1$ at the start. For each $i$ from $0$ to $n - 1
 
 *Why it is linear:* $r$ only moves to the right. A comparison that succeeds always pushes $r$, and each $i$ has at most one failing comparison, so the total is $O(n)$.
 
-== 4. Problems it solves
+=== 4. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -76,14 +76,14 @@ Keep $[l, r]$ with $l = 0, r = -1$ at the start. For each $i$ from $0$ to $n - 1
 
 *Note:* the sum $sum "d1" + sum "d2"$ counts substrings by position, so the same palindrome that occurs in two places is counted twice. For the number of *distinct* palindromes use the palindromic tree (at most $n$ of them).
 
-== 5. Complexity
+=== 5. Complexity
 
 - Build: $O(n)$ time and $O(n)$ memory.
 - Query "is `s[l..r]` a palindrome": $O(1)$ after the build.
 - Count / longest: $O(n)$.
 - Hashing gives the same queries with $O(n log n)$ for the longest palindrome, Manacher is faster and exact.
 
-== 6. About the code
+=== 6. About the code
 
 - `d1[i]` and `d2[i]` are the two arrays of section 1, and `l`, `r` are the window of section 3.
 - The loop does the odd part and then the even part for the same $i$, with the same $[l, r]$ updated twice (each kind has its own update rule).

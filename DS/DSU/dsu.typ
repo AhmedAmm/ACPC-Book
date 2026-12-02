@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= DSU
+== DSU
 
-== 1. DSU
+=== 1. DSU
 
 *Idea:* every set is a tree and `find` returns its root. `merge` hangs the root of one tree under the root of the other. With path compression and union by rank, an operation costs $O(alpha(n))$.
 
@@ -12,7 +12,7 @@
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-== 2. DSU with rollback
+=== 2. DSU with rollback
 
 *Idea:* undo the last unions. Path compression changes many cells and cannot be undone cheaply, so here there is *no compression* and we use union by size: `get` costs $O(log n)$.
 
@@ -22,7 +22,7 @@
 
 #raw(read("code1.cpp"), lang: "cpp", block: true)
 
-== 3. Augmented DSU (potentials)
+=== 3. Augmented DSU (potentials)
 
 *Idea:* every node keeps $"pot"(x) = "value"(x) - "value"("parent"(x))$. After `find(x)` the path is compressed, so $"pot"(x)$ is relative to the root. It handles equations $"value"(a) - "value"(b) = d$:
 
@@ -35,7 +35,7 @@ $ "pot"(r_a) = d - "pot"(a) + "pot"(b) $
 
 #raw(read("code2.cpp"), lang: "cpp", block: true)
 
-== 4. Augmented DSU with rollback
+=== 4. Augmented DSU with rollback
 
 *Idea:* the same potentials, but with no path compression. `find` only walks up to the root and sums the potentials on the way, so it does not modify anything. Union by size keeps the depth at $O(log n)$.
 

@@ -1,7 +1,7 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Partially Persistent DSU
+== Partially Persistent DSU
 
 *Idea.* Each node keeps a history of its parent/size as a list of `(value, time)` pairs. A negative value means the node is a root and stores minus the component size; a non-negative value is the parent. Only the latest version can be modified, but any past version can be queried.
 
@@ -15,7 +15,7 @@
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
 
-= Persistent DSU
+== Persistent DSU
 
 *Idea.* Fully persistent DSU: any version can be queried and any version can be used as the base for a new merge, forming a version tree. The `par` and `sz` arrays are stored in a persistent segment tree (`PersistentArray`). Each update copies only the $O(log n)$ nodes on the path to the changed leaf, and the rest is shared between versions.
 

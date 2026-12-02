@@ -2,9 +2,9 @@
 #set par(justify: true)
 #set heading(numbering: "1.")
 
-= Divide and Conquer
+== Divide and Conquer
 
-== Main Idea
+=== Main Idea
 
 Split the input in the middle, solve both halves recursively, then count only what *crosses the middle*. Everything that lies inside one half is already handled by the recursion. This works when the crossing part is easier to handle than the whole problem. For example, the two halves are independent of each other, or one half is known to lie entirely "before" the other.
 
@@ -12,7 +12,7 @@ The recursion is $T(n) = 2T(n/2) + C(n)$, where $C(n)$ is the cost of the crossi
 - $C(n) = O(n)$ gives $O(n log n)$.
 - $C(n) = O(n log n)$ gives $O(n log^2 n)$.
 
-== Example: Best Subarray by Brute Force, then by Divide and Conquer
+=== Example: Best Subarray by Brute Force, then by Divide and Conquer
 
 *Problem.* Find the contiguous subarray of $a_1, dots, a_n$ with the largest sum.
 
@@ -29,7 +29,7 @@ and each maximum is found by one linear scan outward from the middle. The answer
 
 *The lesson.* The brute force "check all pairs $(i, j)$" is split into pairs inside the left half, pairs inside the right half, and pairs that cross. The crossing pairs have a simple structure that a scan can exploit. The same principle drives CDQ.
 
-== CDQ Divide and Conquer
+=== CDQ Divide and Conquer
 
 CDQ (named after the Chinese competitive programmer Chen Dan Qi) uses divide and conquer on the *index order* of the elements to count or optimise over pairs $(i, j)$ with several conditions at once. At each level it takes the contribution of the left half to the right half (or the reverse) and handles it with a sort and a data structure.
 
@@ -53,7 +53,7 @@ CDQ (named after the Chinese competitive programmer Chen Dan Qi) uses divide and
 + *Static counting of dominance pairs.* There are no updates and the answer for every point is the number of points that beat it in all coordinates. The first coordinate is removed by sorting once, and the recursion splits that sorted order.
 + *DP with a partial order.* Here $"dp"_i$ depends on earlier $j$ satisfying several conditions (for example, a longest chain). The order of the recursion matters: the contribution may be used only after the source values are final.
 
-== Code 1: Three-Dimensional Dominance Counting
+=== Code 1: Three-Dimensional Dominance Counting
 
 *Task.* For every point $(x, y, z)$, count the points with strictly greater $x$, $y$ and $z$. Points are distinct, and coordinates may repeat.
 
@@ -72,7 +72,7 @@ Note that this code uses a tree with *point add* and *range sum*. The `Seg` show
 
 *Complexity.* $O(n log^2 n)$.
 
-== Code 2: CDQ for DP (Longest Chain in Two Coordinates)
+=== Code 2: CDQ for DP (Longest Chain in Two Coordinates)
 
 *Task.* Points $(x_i, y_i)$ are given in index order. Find the longest sequence $i_1 < i_2 < dots$ with strictly increasing $x$ and strictly increasing $y$. This is a three-condition problem (index, $x$, $y$), so a plain sort and a Fenwick tree are not enough on their own.
 
@@ -88,7 +88,7 @@ How it works:
 
 *Complexity.* $O(n log^2 n)$, which is much better than the $O(n^2)$ DP.
 
-== Divide and Conquer on Items: "Everything Except $i$"
+=== Divide and Conquer on Items: "Everything Except $i$"
 
 *Problem.* We have $n$ items (here, groups) and a DP over them (here, a knapsack of capacity $k$). For *every* $i$ we need the DP of all items *except* $i$, and then we combine it with item $i$ in a special way. A knapsack has no inverse operation, so we cannot remove item $i$ from the DP of all items.
 
@@ -120,7 +120,7 @@ How it works:
 - At a leaf, group $l$ is the special one: for every prefix length $i$ the value `a[l][i]` is joined with `dp[k-i]`, the best of all other groups with capacity $k - i$.
 - The first block of `work` adds the right half and recurses into the left. The second block adds the left half and recurses into the right.
 
-== Checklist
+=== Checklist
 
 + Identify the conditions $(c_1, c_2, c_3, dots)$ of a pair. One of them should be the position or a sortable key.
 + Check the *order of the recursion*: for a counting problem it does not matter, for a DP it must follow the dependency direction (right half first if $"dp"_i$ uses larger indices).

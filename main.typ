@@ -17,7 +17,7 @@
   title: "Cheatsheet Title",
   authors: "Authors",
   write-title: false,
-  font-size: 13.0pt,
+  font-size: 13.5pt,
   line-skip: 5.5pt,
   x-margin: 10pt,
   y-margin: 20pt,
@@ -27,17 +27,23 @@
 )
 
 #heading(outlined: false)[Table of Contents]
-#outline()
-
-#colbreak()
-#colbreak()
-
-#include "strings/strings.typ"
+#outline(depth: 2)
 
 #colbreak()
 #colbreak()
 
 #include "DS/Ds.typ"
+
+
+#colbreak()
+#colbreak()
+
+#include "Graph/graph.typ"
+
+#colbreak()
+#colbreak()
+
+#include "strings/strings.typ"
 
 #colbreak()
 

@@ -1,9 +1,9 @@
 #set text(size: 10pt)
 #set par(justify: true)
 
-= Persistent Segment Tree
+== Persistent Segment Tree
 
-== 1. What it is
+=== 1. What it is
 
 *Idea:* a segment tree that keeps *all its old versions*. An update never changes a node; it copies the nodes on the path from the root to the leaf (path copying) and shares every other node with the previous version.
 
@@ -24,7 +24,7 @@
 - `get(l, r, root[i], 0, n - 1)` returns the sum of the values in $[l, r]$ of the version $i$ (the node it returns holds it in `val`).
 - `kth(k, 0, root[l - 1], root[r], 0, n - 1)` returns the $k$-th smallest value among the updates $l, dots, r$, or $-1$ if there are fewer than $k$ of them. It descends two versions at once.
 
-== 2. Problems it solves
+=== 2. Problems it solves
 
 #table(
   columns: (1fr, 2fr),
@@ -41,7 +41,7 @@
 
 When the queries can be read first, an offline method (a Fenwick sweep, Mo's algorithm) uses less memory. The persistent tree is the tool when the queries must be answered online, or when old versions are needed.
 
-== 3. Memory optimisation: time tag
+=== 3. Memory optimisation: time tag
 
 *Problem:* path copying creates $log n + 1$ new nodes for *every* update, even when the previous root is never needed. Example: a version is built by adding $a_i$ and then $a_i$ again (or a batch of $u$ values, the values of one vertex, the initial array). The roots between the updates are never queried, but $u (log n + 1)$ nodes are created.
 
@@ -64,7 +64,7 @@ $ "nodes of a version with " u " updates" <= min(u (log n + 1), 2n - 1) $
 
 *Example:* $2 dot 10^5$ updates in one version over $2 dot 10^5$ values create about $3.1 dot 10^5$ nodes instead of $3.8 dot 10^6$. If every update is its own version (every root is queried) nothing is saved, and the tag costs 4 more bytes per node.
 
-== 4. Complexity
+=== 4. Complexity
 
 - `set`: $O(log n)$ time and $log n + 1$ new nodes (one per level).
 - `get`: $O(log n)$.
@@ -73,6 +73,6 @@ $ "nodes of a version with " u " updates" <= min(u (log n + 1), 2n - 1) $
 - With $m$ distinct values the tree has $m$ leaves, so compress the values first.
 - With the time tag a version of $u$ updates creates at most $min(u (log n + 1), 2n - 1)$ nodes (section 3).
 
-== 5. Code
+=== 5. Code
 
 #raw(read("code.cpp"), lang: "cpp", block: true)
