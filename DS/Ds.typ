@@ -37,3 +37,9 @@
 #include "divide and conquer/divide.typ"
 
 #include "hld/hld.typ"
+
+#include "logarithmique_decomposition/log.typ"
+
+#include "undo_queue/undo_queue.typ"
+
+#include "venice_set/venice.typ"

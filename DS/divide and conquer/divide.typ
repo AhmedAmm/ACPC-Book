@@ -88,6 +88,38 @@ How it works:
 
 *Complexity.* $O(n log^2 n)$, which is much better than the $O(n^2)$ DP.
 
+== Divide and Conquer on Items: "Everything Except $i$"
+
+*Problem.* We have $n$ items (here, groups) and a DP over them (here, a knapsack of capacity $k$). For *every* $i$ we need the DP of all items *except* $i$, and then we combine it with item $i$ in a special way. A knapsack has no inverse operation, so we cannot remove item $i$ from the DP of all items.
+
+*Naive.* For each $i$, rebuild the DP from the other $n-1$ items: $O(n^2 k)$.
+
+*Idea.* Do not build "all except $i$" separately for each $i$. The DPs of different $i$ share almost all of their items, so share the work with the recursion. Let `work(l, r, dp)` keep the invariant
+
+$ "dp" = "the DP of all items outside" [l, r]. $
+
+- To go to the left half $[l, m]$, add the items of the *right half* $[m+1, r]$ to a copy of `dp`.
+- To go to the right half $[m+1, r]$, add the items of the *left half* $[l, m]$ to a copy of `dp`.
+- At a leaf $l = r$, the invariant says that `dp` contains every item except $l$. Combine it with item $l$ and update the answer.
+
+Each recursive call works on its own copy (`tmp = dp`), so nothing has to be undone.
+
+*Why it is cheap.* An item is added only when it lies in the *other* half, which happens exactly once per level of the recursion. So each item is added $O(log n)$ times, and one addition costs $O(k)$ (a 0/1 knapsack step).
+
+*Complexity.* $O(n k log n)$ time and $O(k log n)$ memory (one copy of `dp` per level). Compare with $O(n^2 k)$ for the naive rebuild.
+
+*Why not prefix and suffix DPs?* For a sum we can combine a prefix and a suffix in $O(1)$. For a knapsack, combining two DPs is a max-plus convolution, which costs $O(k^2)$ for each $i$. The recursion needs only $O(k)$ additions of single items.
+
+*The lesson.* It is the same principle as before. Each half receives the contribution of the other half, and the recursion makes every leaf see "everything else". The difference is that here both directions are needed, and the order does not matter.
+
+#raw(read("code3.cpp"), lang: "cpp", block: true)
+
+How it works:
+- `a[i]` stores the prefix sums of group $i$. Its size minus one is the number of elements `sz`, and `a[i][sz]` is the total value `val`.
+- The other groups are added as whole items (weight `sz`, value `val`), with the loop over $j$ going downward, as in a 0/1 knapsack.
+- At a leaf, group $l$ is the special one: for every prefix length $i$ the value `a[l][i]` is joined with `dp[k-i]`, the best of all other groups with capacity $k - i$.
+- The first block of `work` adds the right half and recurses into the left. The second block adds the left half and recurses into the right.
+
 == Checklist
 
 + Identify the conditions $(c_1, c_2, c_3, dots)$ of a pair. One of them should be the position or a sortable key.
@@ -96,3 +128,4 @@ How it works:
 + Handle *ties* carefully: strict versus non-strict comparison, and equal keys across the middle.
 + Undo the tree by reversing the inserts. Do not clear the whole tree.
 + Compress coordinates when values are large.
++ If you need "everything except $i$" and the structure cannot undo, keep the invariant "all items outside $[l, r]$" and add the other half on a copy.
