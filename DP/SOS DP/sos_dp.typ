@@ -8,8 +8,8 @@
 
 === Transforms
 
-- *Subset sum:* after the forward transform, `dp[mask] = sum(a[sub])` over every `sub` contained in `mask`.
-- *Superset sum:* after the reverse transform, `dp[mask] = sum(a[sup])` over every `sup` containing `mask`.
+- *Subset sum:* after the forward transform, `dp[mask]` contains the sum of `a[sub]` over every `sub` contained in `mask`.
+- *Superset sum:* after the reverse transform, `dp[mask]` contains the sum of `a[sup]` over every `sup` containing `mask`.
 - The same loops work with another associative aggregate such as `min`, `max`, or bitwise OR. For sums, the transform can be inverted by subtracting instead of adding (Möbius inversion).
 
 === When to use it

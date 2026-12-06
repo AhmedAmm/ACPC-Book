@@ -2,7 +2,7 @@
 
 === What it is
 
-*Problem:* a DP state depends on the minimum or maximum value among a consecutive range of earlier states, and that range moves forward as the index increases. For example, $dp[i] = cost[i] + min_(j in [i-k, i-1]) dp[j]$.
+*Problem:* a DP state depends on the minimum or maximum value among a consecutive range of earlier states, and that range moves forward as the index increases. For example, $"dp"[i] = "cost"[i] + min_(j in [i-k, i-1]) "dp"[j]$.
 
 *Idea:* maintain the active values in a queue that supports adding at the back, removing at the front, and querying both minimum and maximum. The two-stack queue stores an aggregate minimum and maximum in each stack, so every queue operation takes amortized $O(1)$ time.
 
@@ -12,7 +12,7 @@
 
 - With one insertion and at most one removal per DP state, total time is $O(n)$ amortized and memory is $O(k)$ for a window of width $k$.
 - Each individual operation is amortized $O(1)$; a single `pop()` can move all elements between stacks, but each element moves at most once.
-- If a state checks $k$ previous states directly, it takes $O(nk)$ time. The queue reduces this to $O(n)$ when the transition uses only a window minimum or maximum.
+- If a state checks $k$ previous states directly, it takes $O(n k)$ time. The queue reduces this to $O(n)$ when the transition uses only a window minimum or maximum.
 
 === Template (queue with minimum and maximum)
 

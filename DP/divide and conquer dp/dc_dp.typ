@@ -2,7 +2,7 @@
 
 === What it is
 
-*Problem:* partition a sequence into groups, with a transition such as $dp[g][r] = max_(l <= r) (dp[g-1][l-1] + cost(l,r))$. Trying every split for every state takes $O(k n^2)$ for $k$ groups and $n$ positions.
+*Problem:* partition a sequence into groups, with a transition such as $"dp"[g][r] = max_(l <= r) ("dp"[g-1][l-1] + "cost"(l,r))$. Trying every split for every state takes $O(k n^2)$ for $k$ groups and $n$ positions.
 
 *Idea:* when the best split point is monotone, the best `l` for a larger `r` cannot be smaller than the best `l` for a smaller `r`. Compute the midpoint's best split, then recurse on the left and right ranges with tighter split bounds. If `cost(l,r)` supports adding/removing an endpoint, a moving interval can maintain it while candidate splits are checked.
 

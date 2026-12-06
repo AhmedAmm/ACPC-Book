@@ -2,9 +2,9 @@
 
 === What it is
 
-*Problem:* an interval DP chooses a split point, for example $dp[l][r] = min_(l <= s < r)(dp[l][s] + dp[s+1][r] + cost(l,r))$. Trying every split for every interval takes $O(n^3)$ time.
+*Problem:* an interval DP chooses a split point, for example $"dp"[l][r] = min_(l <= s < r)("dp"[l][s] + "dp"[s+1][r] + "cost"(l,r))$. Trying every split for every interval takes $O(n^3)$ time.
 
-*Idea:* for certain interval costs, the optimal split points are monotone: $opt[l][r-1] <= opt[l][r] <= opt[l+1][r]$. Use these neighboring optima to restrict the split search. The resulting algorithm takes $O(n^2)$ time and $O(n^2)$ memory.
+*Idea:* for certain interval costs, the optimal split points are monotone: $"opt"[l][r-1] <= "opt"[l][r] <= "opt"[l+1][r]$. Use these neighboring optima to restrict the split search. The resulting algorithm takes $O(n^2)$ time and $O(n^2)$ memory.
 
 === When to think of it
 
