@@ -23,13 +23,18 @@ struct BIT { //1-indexed
     T query(int l, int r) {
         return query(r) - query(l - 1);
     }
-    int bit_search(int v) {
-        int sum = 0;
+    // Smallest index with prefix sum >= k. Requires nonnegative point values
+    // and 1 <= k <= query(n); returns n + 1 if k is too large.
+    int kth(T k) const {
         int pos = 0;
-        for (int i = log2(n)+1; i >= 0; i--) {
-            if (pos + (1 << i) < N and sum + t[pos + (1 << i)] < v) {
-                sum += t[pos + (1 << i)];
-                pos += (1 << i);
+        T sum = 0;
+        int step = 1;
+        while (step <= n / 2) step <<= 1;
+        for (; step > 0; step >>= 1) {
+            int next = pos + step;
+            if (next <= n && sum + t[next] < k) {
+                sum += t[next];
+                pos = next;
             }
         }
         return pos + 1;

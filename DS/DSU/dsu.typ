@@ -20,6 +20,10 @@
 - `snapshot()` returns the size of `history` and the number of components.
 - `rollback(until, cc)` restores the cells while `history` is longer than `until`, and sets the number of components back to `cc`.
 
+*Use it for:* offline edge deletions, dynamic connectivity over time, and divide-and-conquer over a time interval. Put each edge's active lifetime into a segment tree over time, DFS the tree while applying unions, answer at leaves, then rollback to the entry snapshot. Do not use path compression in a rollback DSU.
+
+In an insertion-only graph, successful unions also reveal when components first join. Store a union tree with one new parent node labeled by the edge time for each successful union; the LCA of two original vertices gives their first connection time, after checking they end in the same component.
+
 #raw(read("code1.cpp"), lang: "cpp", block: true)
 
 === 3. Augmented DSU (potentials)

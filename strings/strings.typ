@@ -10,3 +10,6 @@
 #include "suffix_automaton/suffix_automaton.typ"
 #include "manacher/manacher.typ"
 #include "errtree/errtree.typ"
+#include "LCS/lcs.typ"
+#include "Duval and rotation/duval.typ"
+#include "Parsing/parsing.typ"

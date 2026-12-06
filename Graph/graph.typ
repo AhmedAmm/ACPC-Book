@@ -29,3 +29,5 @@
 #include "euler_path_circuit/euler_path.typ"
 
 #include "maximum_click/max_click.typ"
+
+#include "tree query patterns/tree_queries.typ"

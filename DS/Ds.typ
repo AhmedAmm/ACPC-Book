@@ -43,3 +43,15 @@
 #include "undo_queue/undo_queue.typ"
 
 #include "venice_set/venice.typ"
+
+#include "XOR basis/xor_basis.typ"
+
+#include "ordered tricks/ordered_tricks.typ"
+
+#include "2D prefix/2d_prefix.typ"
+
+#include "offline processing/offline.typ"
+
+#include "bitwise tricks/bitwise_tricks.typ"
+
+#include "Parallel DSU/parallel_dsu.typ"

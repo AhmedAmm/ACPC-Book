@@ -28,6 +28,8 @@ Use the *value* as the index (compress it first if it is large) and store how ma
 - *Set:* the same, but insert a value only if it is not there yet, so every count is 0 or 1.
 - Also gives the median, and the number of inversions (insert the elements from left to right and count how many earlier ones are bigger).
 
+*Binary lifting:* `kth(k)` finds the first index whose prefix count reaches `k` in $O(log n)$ by testing Fenwick blocks from largest to smallest. This avoids binary-searching indices with a prefix query at every step ($O(log^2 n)$). It requires nonnegative frequencies; use it for selecting the $k$-th item from a dynamic multiset or locating the $k$-th active position.
+
 ==== Offline queries for distinct values
 
 *Problem:* many queries "how many different values in $a[l..r]$".

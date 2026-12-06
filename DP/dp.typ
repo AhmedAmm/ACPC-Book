@@ -15,3 +15,7 @@
 #include "divide and conquer dp/dc_dp.typ"
 
 #include "Knuth optimization/knuth.typ"
+
+#include "meet in the middle/mitm.typ"
+
+#include "tree DP/tree_dp.typ"
