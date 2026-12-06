@@ -31,3 +31,5 @@
 #include "maximum_click/max_click.typ"
 
 #include "tree query patterns/tree_queries.typ"
+
+#include "flow/flow.typ"

@@ -55,3 +55,5 @@
 #include "bitwise tricks/bitwise_tricks.typ"
 
 #include "Parallel DSU/parallel_dsu.typ"
+
+#include "redix_sorting/redix.typ"

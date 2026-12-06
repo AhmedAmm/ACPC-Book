@@ -19,3 +19,5 @@
 #include "meet in the middle/mitm.typ"
 
 #include "tree DP/tree_dp.typ"
+
+#include "1D1Doptimization/ahmed.typ"
