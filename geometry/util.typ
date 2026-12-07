@@ -11,6 +11,7 @@
 #let cis = math.op("cis")
 #let atan2 = math.op("atan2")
 #let cline = math.op(raw("line"))
+#let angl = math.op("angle")
 
 // Code listing from geometry/code/.
 #let code(name) = raw(read("code/" + name), lang: "cpp", block: true)

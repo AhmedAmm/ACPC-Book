@@ -53,3 +53,8 @@
 #colbreak()
 
 #include "geometry/geometry.typ"
+
+#colbreak()
+#colbreak()
+
+#include "game theory/game_theory.typ"
