@@ -9,3 +9,5 @@
 #include "lagrange/lagrange.typ"
 
 #include "fwht/fwht.typ"
+
+#include "lineare sieve/sieve.typ"
