@@ -29,7 +29,7 @@
 #heading(outlined: false)[Table of Contents]
 #outline(depth: 2)
 
-#colbreak()
+
 #colbreak()
 
 #include "DS/Ds.typ"
@@ -58,3 +58,8 @@
 #colbreak()
 
 #include "game theory/game_theory.typ"
+
+#colbreak()
+#colbreak()
+
+#include "Math/math.typ"
